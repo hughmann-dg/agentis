@@ -87,6 +87,14 @@ async function starter() {
       }
     }
     add(root, 'Agentis-Workspace');
+    // Include the guide only in the downloadable starter, outside the managed
+    // project and archive directories. Existing workspaces stay unchanged.
+    const docs = fileURLToPath(new URL('../docs', import.meta.url));
+    requireDirectory(docs);
+    const guide = join(docs, 'Agentis-Guide.pdf');
+    const info = lstatSync(guide);
+    if (!info.isFile() || info.nlink !== 1) throw new Error('Expected a regular guide PDF.');
+    files.push(['Agentis-Workspace/Agentis-Guide.pdf', readFileSync(guide)]);
     return zip(files);
   } finally {
     rmSync(root, { recursive: true, force: true });

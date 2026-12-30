@@ -73,6 +73,8 @@ test('the starter download is reproducible from a blank workspace', t => {
   assert.deepEqual(bytes, readFileSync(join(kit, 'downloads', name)));
   assert.ok(bytes.includes('Agentis-Workspace/Projects/first-project/Working/'));
   assert.ok(bytes.includes('Agentis-Workspace/HQ/CLAUDE.md'));
+  assert.ok(bytes.includes('Agentis-Workspace/Agentis-Guide.pdf'));
+  assert.ok(bytes.includes(readFileSync(join(kit, 'docs', 'Agentis-Guide.pdf'))));
   assert.ok(!bytes.includes('agentis-blank-'));
 });
 

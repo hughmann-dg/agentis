@@ -4,7 +4,7 @@ Use a fresh clone and disposable, fictional fixtures. Run `node --test` from the
 
 Keep public templates empty of working data. Never submit a real workspace, credentials, chat transcript, screenshot of private material or raw test log with machine paths. Inspect the entire staged diff before opening a pull request.
 
-For template or skill changes, regenerate the downloads in a fresh location.
+For template, skill or printable guide changes, regenerate the downloads in a fresh location. The starter includes the PDF from `docs/`. Check that it still reflects the steps in `docs/guide.md`.
 
 ```sh
 node scripts/pack-skills.mjs --with-starter ../fresh-packages

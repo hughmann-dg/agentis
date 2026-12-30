@@ -4,6 +4,8 @@
 
 Start a task in one assistant and pick it up in another. Agentis keeps the brief, operating rules and latest decisions in readable files. When a second project needs a finished result, it can cite a reviewed copy in **Archivum** without taking the first project's drafts or conversation history with it.
 
+**New to Agentis?** [Start here](docs/guide.md) to learn what Agentis does, when it helps and how to pick up work in a fresh chat. The [four-page printable guide](docs/Agentis-Guide.pdf) is also inside the starter ZIP.
+
 [**Download the blank workspace**](downloads/agentis-starter.zip) · [Connect an assistant](docs/clients.md) · [Try the two-project walkthrough](docs/walkthrough.md) · [Command reference](docs/operations.md)
 
 ## Start without a terminal
