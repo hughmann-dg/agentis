@@ -9,7 +9,7 @@ Start a task in one assistant and pick it up in another. Agentis keeps the brief
 ## Start without a terminal
 
 1. Open [agentis-starter.zip](downloads/agentis-starter.zip), choose **Download raw file** on GitHub and extract it into a private location outside the source repository. Keep the hidden folders.
-2. Open `Agentis-Workspace/Projects/first-project/`. Fill in `BRIEF.md` or use the prompt below. Leave `MEMORY.md` blank until you have something worth remembering.
+2. Open `Agentis-Workspace/Projects/first-project/`. Fill in `BRIEF.md` or use the prompt below. Keep the empty headings in `MEMORY.md` until you have a decision or next step to record.
 3. Choose your client below. Give it access only to the material it needs.
 
 | Client | First step |

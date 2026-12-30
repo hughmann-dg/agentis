@@ -73,7 +73,7 @@ test('the starter download is reproducible from a blank workspace', t => {
   assert.deepEqual(bytes, readFileSync(join(kit, 'downloads', name)));
   assert.ok(bytes.includes('Agentis-Workspace/Projects/first-project/Working/'));
   assert.ok(bytes.includes('Agentis-Workspace/HQ/CLAUDE.md'));
-  assert.ok(!bytes.includes(tmpdir() + '/agentis-blank-'));
+  assert.ok(!bytes.includes('agentis-blank-'));
 });
 
 function mockKit(base) {
