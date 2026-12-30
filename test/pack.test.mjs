@@ -10,7 +10,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const kit = fileURLToPath(new URL('..', import.meta.url));
-const names = ['agentis-handoff', 'agentis-publish', 'agentis-retrieve', 'agentis-start'];
+const names = ['agentis-handoff', 'agentis-maintain', 'agentis-publish', 'agentis-retrieve', 'agentis-start'];
 
 function directory(t) {
   const base = mkdtempSync(join(realpathSync(tmpdir()), 'skill export '));
@@ -47,7 +47,7 @@ function readEntry(bytes, name, data) {
   return bytes.readUInt32LE(14);
 }
 
-test('real skills export to four reproducible single-entry ZIPs', t => {
+test('real skills export to five reproducible single-entry ZIPs', t => {
   const base = directory(t);
   const one = join(base, 'first run');
   const two = join(base, 'second run');
@@ -73,6 +73,9 @@ test('the starter download is reproducible from a blank workspace', t => {
   assert.deepEqual(bytes, readFileSync(join(kit, 'downloads', name)));
   assert.ok(bytes.includes('Agentis-Workspace/Projects/first-project/Working/'));
   assert.ok(bytes.includes('Agentis-Workspace/HQ/CLAUDE.md'));
+  assert.ok(bytes.includes('Agentis-Workspace/Projects/first-project/SKILLS.md'));
+  assert.ok(bytes.includes('Agentis-Workspace/HQ/.claude/skills/agentis-maintain/SKILL.md'));
+  assert.ok(bytes.includes('Agentis-Workspace/Projects/first-project/.agents/skills/agentis-maintain/SKILL.md'));
   assert.ok(bytes.includes('Agentis-Workspace/Agentis-Guide.pdf'));
   assert.ok(bytes.includes(readFileSync(join(kit, 'docs', 'Agentis-Guide.pdf'))));
   assert.ok(!bytes.includes('agentis-blank-'));

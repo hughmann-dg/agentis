@@ -4,6 +4,9 @@
 /Archivum/
 **/Working/
 **/.agentis.json
+**/.agentis-backup-*/
+**/SKILLS.md
+!templates/SKILLS.md
 **/MEMORY.md
 !templates/*/MEMORY.md
 .env

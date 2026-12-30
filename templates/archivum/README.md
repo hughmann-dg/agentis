@@ -20,7 +20,7 @@ particular time period or purpose.
 
 ## Add or correct a record
 
-Follow `../Skills/agentis-publish/SKILL.md`. Review the file and summary for
+Ask the assistant to follow `../Skills/agentis-publish/SKILL.md`. Review the file and summary for
 the intended audience. Publish a corrected version without editing previous
 versions in place. Alert affected projects when a correction changes a decision.
 If private information appears in a record, restrict access through the workspace

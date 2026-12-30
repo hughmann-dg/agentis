@@ -7,7 +7,8 @@ Run from the kit directory with a separate private workspace. Quote paths that c
 | Arguments after `node agentis.mjs` | Behavior |
 | --- | --- |
 | `init` | Requires a new or empty root with an existing parent. Sets up HQ, Skills, Archivum, Projects, a private Git ignore file and the schema marker. |
-| `new <project>` | Creates one direct child of Projects. Refuses an existing name. Complete its brief and stable rules. |
+| `new <project>` | Creates one direct child of Projects. Refuses an existing name. Describe the work in chat so the assistant can set up the brief, procedures and rules. |
+| `upgrade [--dry-run]` | Preview or apply chat maintenance to the whole workspace. Checks for customized bundled skills before changing files. |
 | `list` | Lists project folders. HQ can use this to route a request. |
 | `publish <project> <file> <topic> <artifact> --summary "text"` | Copies one file relative to the project's Working directory into the next version. Every successful call creates a version, even for identical input. |
 | `search [query]` | Case-insensitive substring match on path, project, UTC timestamp and summary. Omitting the query shows all records, newest first within each artifact. File contents are excluded. |
@@ -29,11 +30,29 @@ The first publication creates `Archivum/exhibits/guide/v0001/` with the original
 
 Keep the project name stable once it has published a record. Keep unrelated files outside Archivum. Adding a version leaves older files in place. Checksums detect changes to the file relative to the record. Someone with write access can change both. Maintain independent backups and use operating system access controls.
 
-## Customizing and upgrading
+## Maintaining a project through chat
 
-- Put long-lived requirements in the project's `AGENTS.md` and decisions in `MEMORY.md`. The Claude import keeps one rules file. Keep the pasted client instructions short and refresh them if you change `CLIENT.md`.
-- New projects copy the four procedures from the workspace's `Skills/`. If a procedure changes, inspect a diff and reconcile the specific `SKILL.md` in HQ and each existing project's `.claude/skills/` and `.agents/skills/`. Run `check` to find mismatches. Custom skills outside the four bundled names are unmanaged.
-- Keep each kit version separate from your live data. Before upgrading, back up the entire workspace, including hidden files. Generate a fresh workspace with the new kit and compare templates. Merge deliberately. Never run initialization over a live workspace.
+Once the client can read the project instructions and write to the folder, describe the work in conversation. The active assistant does the writing. There is no background chat monitor and no separate save command.
+
+| Say this | What the assistant maintains |
+| --- | --- |
+| “We prepare a weekly exhibit notice for visitors.” | Project purpose and deliverables in `BRIEF.md`. |
+| “Always spell out room numbers.” | A standing local rule in `AGENTS.md`. |
+| “Before every review, check the room against the map and list discrepancies.” | A reusable procedure in the local `SKILLS.md` catalog. |
+| “The map is still awaiting approval.” | Current status in `MEMORY.md`. |
+
+The assistant should use the latest confirmed correction, avoid duplicates, preserve unrelated edits and verify writes. “For this draft only” limits a change to this task. “Read only” prevents all writes. HQ has its own routing rules, procedures and memory. The brief belongs to each delivery project.
+
+The five built-in skills are copied from `Skills/` to both clients. Ordinary project procedures stay in `SKILLS.md`. If you request a separate native skill, the assistant can create matching `SKILL.md` files under the project's `.claude/skills/` and `.agents/skills/` where permitted. The `agentis-*` names are reserved. The CLI checks the five bundled copies. It does not verify client activation or custom skill behavior.
+
+## Upgrading an existing workspace
+
+Use the [upgrade request](clients.md#upgrade-an-existing-workspace) from a client with access to the new kit and the intended workspace. Use a single writer. Keep a full private backup with hidden files before upgrading. Do not initialize over existing work.
+
+- `upgrade --dry-run` lists proposed changes without writing. An ordinary upgrade checks all targets, adds missing catalogs and the maintenance skill, and updates recognized 0.1 templates. It retains custom instructions and appends maintenance guidance where needed. It leaves briefs, memory, working files, existing catalogs and Archivum records in place.
+- If a bundled skill has unrecognized edits, the upgrade stops before writing. Ask your assistant to inspect the differences, preserve custom procedures under a distinct local name and reconcile the bundled copies. Then retry. The assistant should never discard a rule silently.
+- The upgrade keeps replaced originals in a private `.agentis-backup-*` folder at the root. If a write fails, it attempts to restore prior files, avoiding concurrent edits. Review any reported conflicts against the backup. Run `check` after upgrading. Start fresh sessions and reconnect any client settings that hold stale instructions.
+- To enable just one writable project without the CLI, attach [agentis-maintain](../skills/agentis-maintain/SKILL.md) and say “Enable Agentis chat maintenance in this project only. Keep my existing rules, procedures and history. Verify the changes.” This enables the local instructions. A complete workspace upgrade is still needed for the new CLI checks and bundled skill mirrors.
 - To stop using Agentis, close sessions, disconnect folder access and remove any optional uploaded skills from the clients. The files remain readable without the CLI.
 
 ## Privacy and recovery

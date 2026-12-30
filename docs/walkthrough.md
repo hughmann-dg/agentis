@@ -4,7 +4,7 @@ The fictional North Hall gallery wants to share an accessible route with visitor
 
 ## 1. Set up the workspace
 
-Open a terminal in the extracted kit, alongside `agentis.mjs`. Keep that directory open for every command below. Use a fresh path for `../demo-space`. If it already contains files, choose another name throughout.
+Ask a local assistant with access to the source kit and a fresh destination to create a demo workspace with two projects named `gallery` and `outreach`. The commands in this walkthrough show what the assistant can run from the kit folder. Use a fresh path for `../demo-space`. If it already contains files, choose another name throughout.
 
 ```sh
 node agentis.mjs init --root ../demo-space
@@ -17,22 +17,19 @@ Look for both `gallery` and `outreach` in the list. Each has its own brief, inst
 
 ## 2. Draft and review
 
-In your editor, create `../demo-space/Projects/gallery/Working/guide.md` and save this sample text.
+Open the gallery project. Use ordinary chat to describe the project, provide a draft and request a review.
 
-```markdown
-# North Hall visitor guide
+> We maintain the North Hall visitor guide. Our directions must work without relying on color. Save this draft as guide.md in our working folder and suggest one change. “Use the east entrance for step-free access. Follow the blue signs to the lift beside the information desk.” Keep publication pending.
 
-Use the east entrance for step-free access.
-Follow the blue signs to the lift beside the information desk.
-```
+Check the assistant's suggestion. For this exercise, reply with the correction.
 
-Try this prompt with an assistant that has access to the gallery project.
+> Replace the second sentence with “The lift is beside the information desk.” For every future guide review, check the entrance and lift against the supplied facts and flag directions that rely on color. Leave the draft unpublished.
 
-> Read AGENTS.md, MEMORY.md and BRIEF.md. Review Working/guide.md for directions that depend on color alone. Suggest one edit using only the supplied facts. Leave the file unchanged.
-
-As the reviewer, decide whether to accept the suggestion. For this exercise, replace the second sentence with “The lift is beside the information desk.” In a real venue, verify the route with the people who maintain it before sharing.
+The assistant should record the durable rule and procedure, update the draft and verify the result. In a real venue, confirm the route with the people who maintain it before sharing.
 
 ## 3. Share the approved guide
+
+After reviewing the fictional draft, ask the assistant to “Publish the approved visitor guide to local Archivum under exhibits, with the artifact name guide. Verify the published copy.”
 
 ```sh
 node agentis.mjs publish gallery guide.md exhibits guide --summary "North Hall step-free entrance and lift" --root ../demo-space
@@ -48,13 +45,15 @@ Open a fresh session with access to the outreach project and read access to the 
 
 > Read the outreach instructions, brief and memory. Use Archivum/exhibits/guide/v0001/guide.md to draft a two-sentence visitor notice. Put the source path below the draft for review. Flag any missing details. Do not send it.
 
-Record a short handoff in `Projects/outreach/MEMORY.md` after reviewing the draft.
+After reviewing the draft, tell the assistant what remains pending.
 
-> Visitor notice drafted from Archivum/exhibits/guide/v0001/guide.md. Awaiting final review. Check for a newer version before sending.
+> The visitor notice is ready for final review. Check for a newer guide version before sending. Do not send anything now.
+
+The assistant should record the handoff in outreach memory with the exact source path.
 
 ## 5. Publish a correction
 
-Suppose the gallery confirms that the step-free entrance has moved. Change “east” to “west” in the gallery's **Working** copy. Review it, then run the following commands.
+Suppose the gallery confirms that the step-free entrance has moved. Tell the gallery assistant, “The confirmed step-free entrance has changed from east to west. Update the working guide and run our usual review.” Inspect the revision, then approve local publication under the same topic and name.
 
 ```sh
 node agentis.mjs publish gallery guide.md exhibits guide --summary "North Hall step-free access moved to the west entrance" --root ../demo-space

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import * as zlib from 'node:zlib';
 import { tmpdir } from 'node:os';
 
-const skills = ['agentis-start', 'agentis-handoff', 'agentis-publish', 'agentis-retrieve'];
+const skills = ['agentis-start', 'agentis-maintain', 'agentis-handoff', 'agentis-publish', 'agentis-retrieve'];
 const source = fileURLToPath(new URL('../skills', import.meta.url));
 
 function checksum(data) {
